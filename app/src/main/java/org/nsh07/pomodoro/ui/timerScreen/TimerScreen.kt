@@ -26,6 +26,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -132,6 +133,9 @@ fun SharedTransitionScope.TimerScreen(
         else colorScheme.tertiaryContainer,
         animationSpec = motionScheme.slowEffectsSpec()
     )
+
+    // Animation makes this look odd.
+    val waveSpeedRunning = if (timerState.timerRunning) 50.dp else 0.dp
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -274,7 +278,8 @@ fun SharedTransitionScope.TimerScreen(
                                     },
                                     cap = StrokeCap.Round,
                                 ),
-                                wavelength = 60.dp,
+                                wavelength = 100.dp,
+                                waveSpeed = waveSpeedRunning,
                                 gapSize = 8.dp
                             )
                         }
